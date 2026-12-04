@@ -1,0 +1,18 @@
+
+{
+  "name": "sytewebdesign",
+  "version": "1.0.0",
+  "description": "MarketPlace WebDesign project",
+  "main": "script.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
