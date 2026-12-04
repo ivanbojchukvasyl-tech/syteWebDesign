@@ -1,23 +1,25 @@
 {
-  "name": "marketplace-react",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "sytewebdesign",
+  "version": "1.0.0",
+  "description": "MarketPlace WebDesign project",
+  "main": "script.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "dev": "npx @tailwindcss/cli -i ./tailwind.css -o ./output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./tailwind.css -o ./output.css --minify"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ivanbojchukvasyl-tech/syteWebDesign.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ivanbojchukvasyl-tech/syteWebDesign/issues"
+  },
+  "homepage": "https://github.com/ivanbojchukvasyl-tech/syteWebDesign#readme",
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "oxlint": "^1.90.0",
-    "vite": "^8.3.6"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

@@ -1,122 +1,82 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import IconSprite from "./components/IconSprite";
+import Header from "./components/Header";
+import Home from "./components/Home";
+import Section from "./components/Section";
+import GymPromo from "./components/GymPromo";
+import ProductTable from "./components/ProductTable";
+import Reviews from "./components/Reviews";
+import ContactForm from "./components/ContactForm";
+import Footer from "./components/Footer";
+
+// Масив категорій: кожен об'єкт стає однією карткою-панеллю (компонент Card)
+const categories = [
+  { id: 1, title: "Смартфони", icon: "phone" },
+  { id: 2, title: "Ноутбуки", icon: "laptop" },
+  { id: 3, title: "Навушники", icon: "headphones" },
+  { id: 4, title: "Гаджети", icon: "watch" },
+];
+
+// Масив товарів: кожен об'єкт стає одним рядком таблиці каталогу
+const products = [
+  { id: 1, title: "Смартфон", text: "Смартфон у хорошому стані.", price: 67000, icon: "phone" },
+  { id: 2, title: "Ноутбук", text: "Ноутбук для геймінгу.", price: 6700, icon: "laptop" },
+  { id: 3, title: "Планшет", text: "Планшет для навчання.", price: 9500, icon: "tablet" },
+  { id: 4, title: "Навушники", text: "Бездротові навушники.", price: 2300, icon: "headphones" },
+  { id: 5, title: "Смарт-годинник", text: "Годинник із GPS.", price: 3100, icon: "watch" },
+  { id: 6, title: "Клавіатура", text: "Механічна клавіатура.", price: 1800, icon: "keyboard" },
+  {
+    id: 7,
+    title: "Фітнес-клуб Animal Gym",
+    text: "Групові тренування, перше заняття.",
+    price: 450,
+    icon: "dumbbell",
+    href: "animal-gym.html",
+  },
+];
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+      <IconSprite />
+      <Header />
+      <Home categories={categories} />
+
+      <main>
+        <Section id="catalog" title="Каталог товарів">
+          <GymPromo />
+          <ProductTable products={products} />
+        </Section>
+
+        <Section id="reviews" title="Відгуки">
+          <Reviews />
+        </Section>
+
+        <Section id="sell" title="Продати товар" className="panel">
+          <p>Незабаром тут можна буде додавати власні оголошення.</p>
+          <button className="btn btn--primary" type="button">
+            Додати оголошення
+          </button>
+        </Section>
+
+        <Section id="about" title="Про нас" className="panel">
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            MarketPlace — навчальний проєкт онлайн-платформи для купівлі та
+            продажу товарів.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <button className="btn btn--secondary" type="button">
+            Дізнатися більше
+          </button>
+        </Section>
 
-      <div className="ticks"></div>
+        <Section id="contacts" title="Контакти" className="panel">
+          <p>Зв'яжіться з адміністрацією MarketPlace.</p>
+          <ContactForm />
+        </Section>
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

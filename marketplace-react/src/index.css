@@ -1,111 +1,1506 @@
+/* ==========================================================
+   ТОКЕНИ ДИЗАЙН-СИСТЕМИ (Figma → CSS)
+   Значення звірте з Dev Mode, коментар = назва стилю у Figma
+   ========================================================== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    /* Кольори (темна тема: основна за макетом) */
+    --color-bg: #111111;            /* Background/Dark */
+    --color-surface: #1a1a1a;       /* Surface/Dark */
+    --color-field: #0d0d0d;         /* поля форми */
+    --color-border: #2a2a2a;        /* Border/Dark */
+    --color-text: #f5f5f5;          /* Text/Light */
+    --color-text-muted: #a0a0a0;    /* Text/Muted */
+    --color-accent: #d4af37;        /* Accent/Gold (текст, рамки, іконки) */
+    --color-primary: #d4af37;       /* Accent/Gold (фон кнопок) */
+    --color-primary-hover: #e0bf55; /* Accent/Gold-Hover */
+    --color-on-primary: #111111;    /* Text/OnAccent */
+    --color-error: #fca5a5;
+    --color-success: #86efac;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+    /* Типографіка */
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+    --font-size-h1: 2rem;           /* Heading/H1 32 */
+    --font-size-h2: 1.75rem;        /* Heading/H2 28 */
+    --font-size-h3: 1.25rem;        /* Heading/H3 20 */
+    --font-size-body: 1rem;         /* Body/Regular 16 */
+    --font-size-small: 0.875rem;    /* Caption/Small, Button 14 */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    /* Відступи */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-8: 3rem;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    --radius: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Світла тема: перемикається класом на <html> */
+.light-theme {
+    --color-bg: #f7f5ef;
+    --color-surface: #ffffff;
+    --color-field: #ffffff;
+    --color-border: #e0dccf;
+    --color-text: #1a1a1a;
+    --color-text-muted: #5b5b5b;
+    --color-accent: #8a6d0b;
+    --color-primary: #d4af37;
+    --color-primary-hover: #c29d2a;
+    --color-on-primary: #111111;
+    --color-error: #b91c1c;
+    --color-success: #15803d;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Плавна прокрутка до секцій */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ===== Базові стилі (mobile-first) ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); margin-bottom: var(--space-4); }
+h3 { font-size: var(--font-size-h3); }
+
+img { max-width: 100%; height: auto; }
+
+/* Візуально прихований текст (доступний для скрінрідерів) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* ===== Кнопки (Figma: компонент Button, variants) ===== */
+.btn {
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 500;
+}
+.btn--primary:hover {
+    background-color: var(--color-primary-hover);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.btn--secondary {
+    background: transparent;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+.btn--secondary:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-primary);
+}
+
+.btn--ghost {
+    background: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text);
+    border-radius: 999px;
+}
+.btn--ghost:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* ===== Закріплена шапка (обгортка header + nav) ===== */
+.site-top {
+    background-color: var(--color-bg);
+}
+
+/* ===== Header ===== */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--color-bg);
+}
+
+.brand {
+    text-align: center;
+}
+
+.brand p {
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+}
+
+/* ===== Навігація (Flexbox) ===== */
+.site-nav {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.site-nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.site-nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: var(--font-size-small);
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--color-accent);
+}
+
+/* ===== Головний екран: категорії + бренди ===== */
+.categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background-color: var(--color-border);
+}
+
+.category {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 14rem;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+    /* Фото можна задати через змінну --img (style="--img: url('images/phone.jpg')") */
+    background-image:
+        radial-gradient(
+            circle at 50% 25%,
+            color-mix(in srgb, var(--color-primary) 28%, transparent),
+            transparent 70%
+        ),
+        var(--img, none);
+    background-size: cover;
+    background-position: center;
+}
+
+.category::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s;
+}
+
+.category:hover::before {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.category__icon {
+    position: absolute;
+    width: 7rem;
+    height: 7rem;
+    stroke-width: 0.8;
+    opacity: 0.3;
+    transition: transform 0.4s, opacity 0.4s;
+}
+
+.category:hover .category__icon {
+    transform: scale(1.12);
+    opacity: 0.5;
+}
+
+.category__label {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-3) 2.5rem;
+    background-color: #F0D8AD;      /* біло-золотий */
+    color: #111111;
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    border-radius: 0.75rem;         /* закруглені кути */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.category:hover .category__label {
+    background-color: var(--color-primary);  /* насичений золотий */
+    color: var(--color-on-primary);
+    transform: translateY(-2px);
+}
+
+.category:hover .category__label {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+/* Рядок брендів, що прокручується */
+.brands {
+    overflow: hidden;
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--color-border);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.brands__track {
+    display: flex;
+    width: max-content;
+    list-style: none;
+    animation: brands-scroll 30s linear infinite;
+}
+
+.brands__track:hover {
+    animation-play-state: paused;
+}
+
+.brands__track li {
+    padding: 0 var(--space-6);
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.brands__track li:nth-child(3n) {
+    font-family: var(--font-heading);
+}
+
+.brands__track li:nth-child(3n + 1) {
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+@keyframes brands-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Без анімації: бренди в рядок по центру, без дубліката */
+@media (prefers-reduced-motion: reduce) {
+    .brands {
+        mask-image: none;
+    }
+
+    .brands__track {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: none;
+    }
+
+    .brands__track li[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+/* ===== Основний вміст ===== */
+main {
+    width: 100%;
+    max-width: 68.75rem;
+    margin: 0 auto;
+    padding: var(--space-4);
+}
+
+main > section {
+    margin-bottom: var(--space-6);
+}
+
+/* ===== Картки (Grid + Flexbox) ===== */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.card__media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 6.5rem;
+    margin-bottom: var(--space-2);
+    background-color: var(--color-bg);
+    border-radius: var(--radius);
+    color: var(--color-accent);
+}
+
+.icon {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.card__text {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.card__price {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: var(--font-size-small);
+}
+
+.card .btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* ===== Відгуки (практична 18) ===== */
+.reviews-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.review {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.review h3 {
+    margin: 0;
+    font-size: var(--font-size-body);
+}
+
+.review h3::first-letter {
+    text-transform: uppercase;
+}
+
+.review p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+/* ===== Панелі (Sell, About, Contacts) ===== */
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.panel p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+/* ===== Форма ===== */
+.form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    width: 100%;
+}
+
+.field label {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    color: var(--color-text);
+    background-color: var(--color-field);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Валідація (практична 15) */
+.field-error {
+    display: block;
+    min-height: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-error);
+}
+
+.form-message {
+    margin-bottom: var(--space-3);
+    font-weight: 700;
+    font-size: var(--font-size-small);
+}
+.form-message.error   { color: var(--color-error); }
+.form-message.success { color: var(--color-success); }
+
+input.invalid, textarea.invalid { border-color: var(--color-error); }
+input.valid,   textarea.valid   { border-color: var(--color-success); }
+
+/* ==========================================================
+   ANIMAL GYM (сторінка animal-gym.html)
+   ========================================================== */
+[hidden] {
+    display: none !important;
+}
+
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ----- Головний блок ----- */
+.gym-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5);
+    background:
+        radial-gradient(
+            circle at 85% 0%,
+            color-mix(in srgb, var(--color-primary) 22%, transparent),
+            transparent 60%
+        ),
+        var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.gym-hero h2 {
+    margin-bottom: 0;
+    font-size: 2.5rem;
+}
+
+.gym-hero__eyebrow {
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.gym-hero__lead {
+    max-width: 40rem;
+    color: var(--color-text-muted);
+}
+
+.gym-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.gym-offer__label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.gym-offer__price {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.gym-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.gym-lead {
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+}
+
+/* ----- Переваги ----- */
+.perks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.perk {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.perk p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+/* ----- Умови (details) ----- */
+.faq {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.faq details {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.faq summary {
+    padding: var(--space-3) var(--space-4);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.faq summary:hover,
+.faq details[open] summary {
+    color: var(--color-accent);
+}
+
+.faq__body {
+    padding: 0 var(--space-4) var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.faq__body ul {
+    padding-left: var(--space-5);
+}
+
+.faq__body li + li {
+    margin-top: var(--space-1);
+}
+
+/* ----- Розклад ----- */
+.gym-notice {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    font-size: var(--font-size-small);
+}
+
+.day-tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-1);
+    overflow-x: auto;
+}
+
+.day-tab {
+    flex: 1 0 auto;
+    min-width: 3rem;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.day-tab:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.day-tab[aria-pressed="true"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 500;
+}
+
+.day-tab--today {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.sessions-title {
+    margin-bottom: var(--space-3);
+}
+
+.sessions {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.session {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3) var(--space-4);
+    align-items: center;
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.session__time {
+    display: flex;
+    flex-direction: column;
+    min-width: 4rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.session__time small {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.session__title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+}
+
+.session__meta {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.session__action {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.session__spots {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.session__spots--low {
+    color: var(--color-error);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ----- Мої записи ----- */
+.tickets {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.ticket-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.ticket-card__code {
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.ticket-card__meta,
+.gym-empty {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+/* ----- Вікно запису (dialog) ----- */
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.booking {
+    /* глобальний скидання margin:0 прибирає центрування, повертаємо його */
+    margin: auto;
+    padding: 0;
+    width: min(28rem, calc(100% - 2rem));
+    max-height: calc(100svh - 2rem);
+    overflow-y: auto;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.booking::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.booking__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.booking__head h2 {
+    margin-bottom: 0;
+    font-size: var(--font-size-h3);
+}
+
+.booking__close {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.booking__close:hover {
+    color: var(--color-accent);
+}
+
+.booking__form {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.booking__summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background-color: var(--color-field);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: var(--font-size-small);
+}
+
+.booking__summary span {
+    color: var(--color-text-muted);
+}
+
+.booking__summary .booking__price {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--font-size-small);
+}
+
+.check input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-primary);
+}
+
+.check a {
+    color: var(--color-accent);
+}
+
+.booking__submit {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+}
+
+/* ----- Готовий квиток ----- */
+.booking__ticket {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+}
+
+.ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    border: 2px dashed var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.ticket__label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ticket__code {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+}
+
+.ticket__meta {
+    font-size: var(--font-size-small);
+}
+
+.ticket__hint {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+}
+
+/* ===== Animal Gym: велика картка в каталозі (index.html) ===== */
+.gym-promo {
+    margin-bottom: var(--space-5);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Фото: images/animal-gym.jpg; поки файлу немає, видно золотий градієнт */
+.gym-promo__photo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 18rem;
+    text-decoration: none;
+    color: #f5f5f5;
+    background-color: var(--color-bg);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        var(--img, none),
+        radial-gradient(
+            circle at 50% 30%,
+            color-mix(in srgb, var(--color-primary) 35%, transparent),
+            transparent 70%
+        );
+    background-size: cover;
+    background-position: center;
+}
+
+.gym-promo__badge {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-size-small);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #111111;
+    background-color: #F0D8AD;
+    border-radius: 999px;
+}
+
+.gym-promo__name {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s;
+}
+
+.gym-promo__photo:hover .gym-promo__name {
+    transform: scale(1.04);
+}
+
+.gym-promo__bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.gym-promo__conditions ul {
+    margin: var(--space-2) 0;
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.gym-promo__conditions li + li {
+    margin-top: var(--space-1);
+}
+
+.gym-promo__more {
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+}
+
+.gym-promo__buy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-1);
+}
+
+.gym-promo__price {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-accent);
+}
+
+.gym-promo__note {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.gym-promo__buy .btn {
+    display: inline-block;
+    padding: var(--space-3) var(--space-5);
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .gym-promo__photo {
+        min-height: 26rem;
+    }
+
+    .gym-promo__bottom {
+        grid-template-columns: 1fr auto;
+        gap: var(--space-6);
+        padding: var(--space-5);
+    }
+
+    .gym-promo__buy {
+        align-items: flex-end;
+        text-align: right;
+    }
+}
+
+/* ----- Розклад у вигляді таблиці ----- */
+.table-wrap {
+    overflow-x: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-small);
+}
+
+.data-table th,
+.data-table td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.data-table th {
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-accent);
+    background-color: var(--color-field);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.data-table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.data-table small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.data-table__time {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-accent);
+}
+
+.data-table__title {
+    font-weight: 500;
+}
+
+.data-table__action {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Каталог товарів: назва з іконкою, ціна */
+.data-table__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 500;
+}
+
+.data-table .icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-accent);
+}
+
+.data-table__price {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-accent);
+}
+
+.data-table a.btn {
+    padding: var(--space-2) var(--space-4);
+}
+
+/* Телефон: кожен рядок таблиці стає карткою */
+@media (max-width: 767px) {
+    .data-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+    }
+
+    .data-table tr {
+        padding: var(--space-3) var(--space-4);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .data-table tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .data-table td {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: var(--space-1) 0;
+        border: 0;
+        text-align: right;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        color: var(--color-text-muted);
+        text-align: left;
+    }
+
+    .data-table__action {
+        justify-content: flex-end;
+        padding-top: var(--space-2);
+    }
+
+    .data-table__action::before {
+        content: none;
+    }
+}
+
+/* ----- Animal Gym: фото, опис і фіксована картка запису ----- */
+.gym-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+}
+
+.gym-photo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-height: 22rem;
+    padding: var(--space-5);
+    color: #f5f5f5;
+    background-color: var(--color-surface);
+    background-image:
+        linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.1) 60%),
+        var(--img, none),
+        radial-gradient(
+            circle at 70% 20%,
+            color-mix(in srgb, var(--color-primary) 35%, transparent),
+            transparent 65%
+        );
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.gym-photo h2 {
+    margin-bottom: 0;
+    font-size: 3rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.gym-photo .gym-hero__eyebrow {
+    color: #F0D8AD;
+}
+
+.gym-photo__lead {
+    max-width: 34rem;
+}
+
+.gym-about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.gym-about__intro {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+}
+
+.gym-about__title {
+    margin-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.gym-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.gym-stats li {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.gym-stats strong {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--color-accent);
+}
+
+.gym-stats span {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.gym-directions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+}
+
+.direction {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+.direction h4,
+.perk h4 {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+}
+
+.direction p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.gym-booking {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.gym-booking__label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.gym-booking__price {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-accent);
+}
+
+.gym-booking__list {
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.gym-booking__list li + li {
+    margin-top: var(--space-1);
+}
+
+.gym-booking__cta {
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+}
+
+.gym-booking__link {
+    text-align: center;
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+}
+
+.gym-booking__note {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .gym-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .gym-directions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Від 1024px: фото й опис ліворуч, картка запису праворуч і не рухається */
+@media (min-width: 1024px) {
+    .gym-showcase {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        grid-template-areas:
+            "photo booking"
+            "about booking";
+        gap: var(--space-5) var(--space-6);
+    }
+
+    .gym-photo   { grid-area: photo; min-height: 30rem; }
+    .gym-about   { grid-area: about; }
+
+    .gym-booking {
+        grid-area: booking;
+        align-self: start;
+        position: sticky;
+        top: 10rem;   /* під закріпленою шапкою */
+    }
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    padding: var(--space-4);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    border-top: 1px solid var(--color-border);
+}
+
+/* ===== Планшет: від 768px ===== */
+@media (min-width: 768px) {
+    /* Шапка залишається вгорі при прокрутці */
+    .site-top {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .site-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: var(--space-3) var(--space-6);
+    }
+
+    .site-header .btn--ghost {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .brand {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .site-nav ul {
+        flex-direction: row;
+        gap: var(--space-5);
+    }
+
+    main {
+        padding: var(--space-5);
+    }
+
+    /* Заголовки секцій не ховаються під закріпленою шапкою */
+    section[id] {
+        scroll-margin-top: 9rem;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category {
+        min-height: 16rem;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reviews-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Форма: ім'я та пошта зліва, повідомлення справа */
+    .form {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "name    message"
+            "email   message"
+            "actions actions";
+    }
+
+    .field--name    { grid-area: name; }
+    .field--email   { grid-area: email; }
+    .field--message { grid-area: message; }
+    .form__actions  { grid-area: actions; }
+}
+
+/* ===== Десктоп: від 1024px ===== */
+@media (min-width: 1024px) {
+    .categories {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Висота екрана мінус шапка й рядок брендів, щоб каталог лишався нижче */
+    .category {
+        min-height: max(24rem, calc(100svh - 17rem));
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-5);
+    }
 }
